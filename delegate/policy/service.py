@@ -173,8 +173,9 @@ class PolicyService:
             action=action,
             decision="allow",
             reason_codes=[reason] if reason else [],
-            subject={"task_id": task_id},
-            checks=[{"name": "operator_authorized", "passed": True, "detail": ""}],
+            subject={"mode": "interactive"},  # operator-driven lifecycle action
+            checks=[{"name": "operator_authorized", "passed": True,
+                     "detail": f"task_id={task_id}"}],
             verdict_id=gen_id("v"),
         )
 
