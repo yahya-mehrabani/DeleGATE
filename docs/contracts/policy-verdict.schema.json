@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delegatedev.local/contracts/policy-verdict.schema.json",
+  "title": "DeleGATE Policy Verdict",
+  "description": "Version 1.0. Deterministic policy decision record. Every dispatch and lifecycle action carries one (invariant I-1).",
+  "type": "object",
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "verdict_id": { "type": "string", "pattern": "^v_[0-9a-f]{32}$" },
+    "ts": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+    "action": { "enum": ["dispatch", "cancel", "retry", "accept", "reject", "profile_activate"] },
+    "decision": { "enum": ["allow", "deny"] },
+    "reason_codes": { "type": "array", "items": { "type": "string", "maxLength": 100 }, "maxItems": 20 },
+    "subject": {
+      "type": "object",
+      "required": ["mode"],
+      "properties": {
+        "adapter": { "type": "string", "maxLength": 50 },
+        "fingerprint": { "type": "string", "pattern": "^fp_[0-9a-f]{64}$" },
+        "isolation_backend": { "enum": ["userns", "container", "mock", "none"] },
+        "mode": { "enum": ["interactive", "unattended_mock", "unattended_real"] }
+      },
+      "additionalProperties": false
+    },
+    "checks": {
+      "type": "array", "maxItems": 50,
+      "items": {
+        "type": "object",
+        "required": ["name", "passed"],
+        "properties": {
+          "name": { "type": "string", "maxLength": 100 },
+          "passed": { "type": "boolean" },
+          "detail": { "type": "string", "maxLength": 2000 }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["schema_version", "verdict_id", "ts", "action", "decision", "subject"],
+  "additionalProperties": false
+}

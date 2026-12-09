@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delegatedev.local/contracts/evidence-record.schema.json",
+  "title": "DeleGATE Evidence Record",
+  "description": "Version 1.0. Immutable record; superseded-not-deleted (D-007/D-008/D-109).",
+  "type": "object",
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "evidence_id": { "type": "string", "pattern": "^e_[0-9a-f]{32}$" },
+    "claim": { "type": "string", "minLength": 1, "maxLength": 5000 },
+    "label": { "enum": ["verified", "observed", "corroborated", "declared", "inferred", "unknown", "contradicted"] },
+    "source": {
+      "type": "object",
+      "required": ["type", "date_accessed"],
+      "properties": {
+        "url": { "type": "string", "pattern": "^https?://", "maxLength": 1000 },
+        "type": { "enum": ["official_docs", "source_repo", "spec", "paper", "vendor_page", "local_probe", "secondary"] },
+        "date_published": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "date_accessed": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+      },
+      "additionalProperties": false
+    },
+    "version_or_commit": { "type": "string", "maxLength": 200 },
+    "confidence": { "enum": ["high", "medium", "low"] },
+    "fingerprint_refs": { "type": "array", "items": { "type": "string", "pattern": "^fp_[0-9a-f]{64}$" }, "maxItems": 10 },
+    "notes": { "type": "string", "maxLength": 10000 }
+  },
+  "required": ["schema_version", "evidence_id", "claim", "label", "source"],
+  "additionalProperties": false
+}
