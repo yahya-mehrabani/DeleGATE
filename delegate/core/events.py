@@ -1,12 +1,14 @@
 """Append-only NDJSON event journal (invariant I-3) with redaction (T-10).
 
 Every event validates against docs/contracts/event.schema.json before write.
+Thread-safe: concurrent stage execution in the MVP runner shares one journal.
 """
 
 from __future__ import annotations
 
 import datetime as _dt
 import json
+import threading
 from pathlib import Path
 
 from delegate.contracts import validate_doc
@@ -34,6 +36,7 @@ class Journal:
     def __init__(self, root: Path):
         self.root = Path(root)
         self.root.mkdir(parents=True, exist_ok=True)
+        self._lock = threading.Lock()
 
     def _path(self, task_id: str) -> Path:
         return self.root / task_id / "events.ndjson"
@@ -57,8 +60,9 @@ class Journal:
         validate_doc(doc, "event")
         path = self._path(task_id)
         path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(doc, separators=(",", ":")) + "\n")
+        with self._lock:
+            with path.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(doc, separators=(",", ":")) + "\n")
         return doc
 
     def read(self, task_id: str) -> list[dict]:
