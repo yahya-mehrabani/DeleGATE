@@ -1,0 +1,42 @@
+== Phase 7 demo: onboarding workflow end-to-end (mock) ==
+onboarded mock: verdict=pass fp=fp_3ffb198edebc71e15... status=proposed
+  proposal: /tmp/onb-demo/state/onboarding/proposals/prop_mock_3ffb198edebc.md
+  note: preflight available=True
+
+== idempotent re-onboarding (2nd run, same config) ==
+onboarded mock: verdict=pass fp=fp_3ffb198edebc71e15... status=proposed
+  proposal: /tmp/onb-demo/state/onboarding/proposals/prop_mock_3ffb198edebc.md
+  note: preflight available=True
+
+== drift check (no change) ==
+{
+  "adapter": "mock",
+  "drift_detected": false,
+  "invalidated_profiles": 0
+
+== guidance proposal head (review-gated artifact) ==
+# Agent Guidance Proposal — mock
+
+- proposal_id: `prop_mock_3ffb198edebc`
+- status: **PROPOSED — requires operator review before any activation**
+- generated: 2026-12-09T11:13:20Z by DeleGATE onboarding workflow (Phase 7)
+- configuration fingerprint: `fp_3ffb198edebc71e15d97cbf449ab06cd1f6f35a41f6e533e4ad4e15d773b497d`
+- pinned adapter version: `1.0.0` (E-source: manifest, D-106)
+- backend/mode at capture: `mock` / `unattended_mock`
+- diagnostics verdict: **pass**
+- unattended dispatch clearance: **GRANTED**
+
+## 1. Invocation contract (from version-pinned manifest — `--help` is not the contract, D-106)
+
+- headless subcommand: `['-c']`
+...
+
+== activation with explicit operator gate ==
+{
+  "proposal_id": "prop_mock_3ffb198edebc",
+  "status": "active",
+  "verdict_id": "v_17ec81ac7a0140d7aeb3b7e33b3ef937"
+- status: **ACTIVE (activated 2026-12-09T11:13:20Z by owner; verdict v_17ec81ac7a0140d7aeb3b7e33b3ef937)**
+
+== unknown adapter honesty ==
+delegate onboard run: error: argument --adapter: invalid choice: 'skynet' (choose from mock, echo, opencode)
