@@ -1,4 +1,4 @@
-"""delegate CLI entrypoints (Phase 3 subset: doctor, contracts validate, canaries)."""
+"""delegate CLI entrypoints (doctor, contracts validate, isolation canaries, diagnostics)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ def main(argv: list[str] | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv or argv[0] in {"-h", "--help"}:
         print("delegate — capability-driven orchestrator (RC)\n\n"
-              "subcommands: doctor | contracts | isolation")
+              "subcommands: doctor | contracts | isolation | diagnostics")
         return 0
     cmd, rest = argv[0], argv[1:]
     if cmd == "doctor":
@@ -24,6 +24,10 @@ def main(argv: list[str] | None = None) -> int:
         from .isolation_cli import main as iso_main
 
         return iso_main(rest)
+    if cmd == "diagnostics":
+        from .diagnostics_cli import main as diag_main
+
+        return diag_main(rest)
     print(f"unknown subcommand: {cmd}", file=sys.stderr)
     return 2
 
