@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "p_c0625360f7104fffb4529bc289877c4c",
+  "adapter": "opencode",
+  "adapter_version": "1.19.6",
+  "fingerprint": "fp_9c0b0f2512e6bfe463e89762b6f3e9ec26561f5de6f347994b13f45d2bd969e4",
+  "captured_at": "2026-12-09T08:17:11Z",
+  "ttl_expires_at": "2026-12-10T08:17:11Z",
+  "verdict": "pass",
+  "probes": {
+    "static": [
+      {
+        "name": "manifest_shape",
+        "passed": true,
+        "detail": "subcommand=['run'] pinned=1.19.6 forbidden=2",
+        "duration_s": 0.0
+      },
+      {
+        "name": "preflight",
+        "passed": true,
+        "detail": "binary_present=PASS(); version_pin=PASS(pinned=1.19.6 observed=1.19.6)",
+        "duration_s": 0.477
+      }
+    ],
+    "smoke": [
+      {
+        "name": "smoke_dispatch",
+        "passed": true,
+        "detail": "status=completed exit=0 failure=None summary='OK'",
+        "duration_s": 4.71
+      },
+      {
+        "name": "result_schema_valid",
+        "passed": true,
+        "detail": "worker-result contract satisfied",
+        "duration_s": 0.0
+      },
+      {
+        "name": "observable_evidence",
+        "passed": true,
+        "detail": "summary=True final=True sessions=['ses_da61f4d00ffeozIaAT3UE58SVf'] metrics=True",
+        "duration_s": 0.0
+      }
+    ],
+    "conformance": [
+      {
+        "name": "failure_taxonomy_mapping",
+        "passed": true,
+        "detail": "failure path -> status=failed code=malformed_output (claimed_done=False, never trusted)",
+        "duration_s": 0.0
+      }
+    ]
+  },
+  "security_clearance": {
+    "unattended_ok": false,
+    "reasons": [
+      "live provider requires outbound network; verified jail blocks egress (net-ns). Unattended dispatch requires an operator-approved network policy (allowlist/proxy) \u2014 future work per ADR-003"
+    ]
+  },
+  "notes": "backend=none mode=interactive probes=6"
+}
