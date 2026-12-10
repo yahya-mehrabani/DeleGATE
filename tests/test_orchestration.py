@@ -110,9 +110,25 @@ def test_unregistered_adapter_ineligible(diagnosed):
 
 
 def test_unattended_task_blocks_network_limited_adapter(state_root):
-    """Opencode profile exists (pass, unattended_ok=false) -> ineligible for unattended."""
-    engine = DiagnosticsEngine(state_root)
-    engine.run("opencode", backend="none", mode="interactive")
+    """An opencode profile with unattended_ok=false -> ineligible for unattended.
+
+    Uses a synthetic profile (registry directly) so the test does not depend on
+    the live binary being installed; the live path is covered by diagnostics."""
+    from delegate.core.ids import gen_id
+    from delegate.registry import Registry
+
+    registry = Registry(state_root / "registry")
+    fp = registry.compute_fingerprint("opencode", "1.19.6", ["run", "--format", "json"],
+                                      "none", {}, "temp_dir")
+    registry.add_profile({
+        "schema_version": "1.0", "profile_id": gen_id("p"), "adapter": "opencode",
+        "adapter_version": "1.19.6", "fingerprint": fp,
+        "captured_at": "2026-12-09T00:00:00Z",
+        "ttl_expires_at": "2099-12-31T00:00:00Z", "verdict": "pass",
+        "security_clearance": {"unattended_ok": False,
+                               "reasons": ["live provider requires outbound network; "
+                                           "verified jail blocks egress"]},
+    })
     orch = Orchestrator(state_root)
     task = make_task()
     sel = orch.selector.rank(task, task.stages[0])
