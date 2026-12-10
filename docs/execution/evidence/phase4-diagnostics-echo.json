@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "p_c25dda7847db4c60b9ce7b8217b75485",
+  "adapter": "echo",
+  "adapter_version": "1.0.0",
+  "fingerprint": "fp_404be315b45a5907a0dea54c1f31f95ed732a04ceeea61870ab267e436b3071b",
+  "captured_at": "2026-12-09T08:17:11Z",
+  "ttl_expires_at": "2026-12-16T08:17:11Z",
+  "verdict": "pass",
+  "probes": {
+    "static": [
+      {
+        "name": "manifest_shape",
+        "passed": true,
+        "detail": "subcommand=['-c'] pinned=1.0.0 forbidden=0",
+        "duration_s": 0.0
+      },
+      {
+        "name": "preflight",
+        "passed": true,
+        "detail": "deterministic=PASS()",
+        "duration_s": 0.0
+      }
+    ],
+    "smoke": [
+      {
+        "name": "smoke_dispatch",
+        "passed": true,
+        "detail": "status=completed exit=0 failure=None summary='echo worker completed'",
+        "duration_s": 0.051
+      },
+      {
+        "name": "result_schema_valid",
+        "passed": true,
+        "detail": "worker-result contract satisfied",
+        "duration_s": 0.0
+      },
+      {
+        "name": "observable_evidence",
+        "passed": true,
+        "detail": "summary=True final=True sessions=[] metrics=False",
+        "duration_s": 0.0
+      }
+    ],
+    "conformance": [
+      {
+        "name": "failure_taxonomy_mapping",
+        "passed": true,
+        "detail": "failure path -> status=failed code=worker_error (claimed_done=False, never trusted)",
+        "duration_s": 0.0
+      }
+    ]
+  },
+  "security_clearance": {
+    "unattended_ok": true,
+    "reasons": []
+  },
+  "notes": "backend=mock mode=unattended_mock probes=6"
+}

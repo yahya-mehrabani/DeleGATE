@@ -1,0 +1,12 @@
+DeleGATE doctor — python 3.12.16
+  [PASS] git_present: /usr/bin/git
+  [PASS] git_functional: git version 2.47.3
+  [PASS] isolation_mock_available: mock backend always available (tests / unattended_mock only)
+  [PASS] isolation_userns_available: user+mount+net+pid namespaces functional
+  [PASS] registry_readable: registry empty (no diagnostics run yet)
+  adapter echo: available=True
+    [PASS] deterministic: 
+  adapter mock: available=True
+    [PASS] deterministic: 
+  adapter opencode: available=False
+    [FAIL] binary_present: not on PATH

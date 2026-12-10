@@ -1,0 +1,38 @@
+== demo: fixture repo created (1 commit on main) ==
+== diagnostics: mock adapter -> clearance profile (state-root shared with runner) ==
+adapter mock: verdict=pass fingerprint=fp_3ffb198edebc71e15... unattended_ok=True
+  [PASS] static/manifest_shape: subcommand=['-c'] pinned=1.0.0 forbidden=0
+
+== MVP run: delegate run task --task examples/task-greeting.json --repo <fixture> ==
+{
+  "task_id": "t_dddddddd000000000000000000000001",
+  "state": "review",
+  "stages": {
+    "s_eeeeeeee000000000000000000000001": "passed"
+  }
+}
+(run rc=0)
+
+== accept (human gate; only from review) ==
+{
+  "task_id": "t_dddddddd000000000000000000000001",
+  "state": "accepted",
+  "verdict_id": "v_222309376f714259a8beac88a74f4b13"
+}
+
+== negative: accepting a fresh (nonexistent) task is refused ==
+refused: accept requires task in 'review' state; current state is 'draft' (failed tasks are never auto-accepted — charter 10 / I-4)
+
+== journal (first 12 lines) ==
+2026-12-09T08:42:46Z task.created: {"title": "Produce greeting artifact", "category": "implementation", "stages": 1}
+2026-12-09T08:42:46Z task.planned: {"order": ["s_eeeeeeee000000000000000000000001"]}
+2026-12-09T08:42:46Z task.state_changed: {"from": "planned", "to": "running"}
+2026-12-09T08:42:46Z stage.state_changed: {"from": "blocked", "to": "ready"}
+2026-12-09T08:42:46Z selector.ranked: {"ranked": [{"adapter": "mock", "eligible": true, "rank": 0, "pinned": true, "verdict": "pass", "reasons": []}, {"adapter": "echo", "eligible": false, "rank": 1, "pinned": false, "verdict": null, "rea
+2026-12-09T08:42:46Z run.dispatch_requested: {}
+2026-12-09T08:42:46Z selector.ranked: {"chosen": "mock", "pinned": true}
+2026-12-09T08:42:46Z run.policy_verdict: {"schema_version": "1.0", "verdict_id": "v_227781a02efb4c4c91f40a452ea6c801", "ts": "2026-12-09T08:42:46Z", "action": "dispatch", "decision": "allow", "reason_codes": [], "subject": {"adapter": "mock"
+2026-12-09T08:42:46Z run.provisioned: {"workspace": "/tmp/delegate-demo/state/workspaces/r_f5bbdb38118a4deaa13deb1b06d970d2/wt", "base_ref": "main"}
+2026-12-09T08:42:46Z run.spawned: {"argv0": "/home/z/.venv/bin/python3"}
+2026-12-09T08:42:46Z run.exit: {"exit_code": 0, "timed_out": false}
+2026-12-09T08:42:46Z run.reaped: {"orphans": []}

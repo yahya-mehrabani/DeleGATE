@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "task_id": "t_dddddddd000000000000000000000001",
+  "title": "Produce greeting artifact",
+  "category": "implementation",
+  "description": "Single-stage demo: the deterministic mock worker produces an artifact file; an objective check verifies it exists.",
+  "inputs": {},
+  "constraints": {},
+  "budgets": {"time_s": 600},
+  "unattended": true,
+  "stages": [
+    {
+      "stage_id": "s_eeeeeeee000000000000000000000001",
+      "index": 0,
+      "depends_on": [],
+      "worker_requirements": {"category": "implementation"},
+      "checks": [
+        {"kind": "custom", "argv": ["test", "-f", "mock_output.txt"], "expect_exit": 0}
+      ],
+      "description": "Run the mock worker and verify mock_output.txt exists."
+    }
+  ],
+  "pins": [{"adapter": "mock"}]
+}

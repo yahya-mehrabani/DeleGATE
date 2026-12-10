@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delegatedev.local/contracts/event.schema.json",
+  "title": "DeleGATE Journal Event",
+  "description": "Version 1.0. One NDJSON line per event. Journal is append-only (invariant I-3). Redaction applies before write (T-10).",
+  "type": "object",
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "ts": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$" },
+    "type": { "type": "string", "pattern": "^[a-z_]+\\.[a-z_]+$", "maxLength": 60 },
+    "task_id": { "type": "string", "pattern": "^t_[0-9a-f]{32}$" },
+    "stage_id": { "type": "string", "pattern": "^s_[0-9a-f]{32}$" },
+    "run_id": { "type": "string", "pattern": "^r_[0-9a-f]{32}$" },
+    "attempt": { "type": "integer", "minimum": 1, "maximum": 10 },
+    "payload": { "type": "object" },
+    "correlation": {
+      "type": "object",
+      "properties": {
+        "adapter": { "type": "string", "maxLength": 50 },
+        "fingerprint": { "type": "string", "pattern": "^fp_[0-9a-f]{64}$" },
+        "isolation_backend": { "enum": ["userns", "container", "mock", "none"] },
+        "model_observed": { "type": "string", "maxLength": 200 }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": ["schema_version", "ts", "type", "task_id"],
+  "additionalProperties": false
+}

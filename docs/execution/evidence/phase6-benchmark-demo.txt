@@ -1,0 +1,5 @@
+suite suite_0000000000000000000000000cafe001 v1.0.0 fp=fp_e3e1b4c224879379e... harness=1.0.0
+candidates=['mock', 'echo'] trials/task=2
+  echo: 2/6 passed (rate=0.33, ci95=[0.10,0.70]) p50=0.051s failures={'objective_checks_failed': 4}
+  mock: 2/6 passed (rate=0.33, ci95=[0.10,0.70]) p50=0.051s failures={'objective_checks_failed': 4}
+manifest: /tmp/bench-demo/state/benchmarks/b_29382ad732334ca1b90bbd91e64c4883.json

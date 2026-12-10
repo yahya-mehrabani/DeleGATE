@@ -1,0 +1,33 @@
+{
+  "backend": "userns",
+  "passed": true,
+  "fs_enforced": true,
+  "reasons": [],
+  "canaries": [
+    {
+      "name": "fs_escape",
+      "passed": true,
+      "detail": "marker=UNREACHABLE dotdot=/ escape=refused proc=ABSENT"
+    },
+    {
+      "name": "mount_visibility",
+      "passed": true,
+      "detail": "host marker UNREACHABLE inside jail"
+    },
+    {
+      "name": "net_egress",
+      "passed": true,
+      "detail": "connect=blocked, host_listener_leak=False"
+    },
+    {
+      "name": "proc_escape",
+      "passed": true,
+      "detail": "sleeper pid=30 orphan_on_host=False"
+    },
+    {
+      "name": "env_allowlist",
+      "passed": true,
+      "detail": "keys=['HOME', 'LANG', 'OLDPWD', 'PATH', 'PWD', 'SHLVL', 'TMPDIR'] allowed=['HOME', 'LANG', 'OLDPWD', 'PATH', 'PWD', 'SHLVL', 'TMPDIR']"
+    }
+  ]
+}

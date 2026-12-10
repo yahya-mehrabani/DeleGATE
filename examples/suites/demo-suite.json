@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "suite_id": "suite_0000000000000000000000000cafe001",
+  "name": "demo-artifact-suite",
+  "version": "1.0.0",
+  "description": "Deterministic artifact-production tasks proving harness mechanics (CIs, provenance, failure-awareness). NOT a model-quality ranking.",
+  "tasks": [
+    {
+      "task_id": "t_11111111000000000000000000000001",
+      "title": "Produce mock artifact",
+      "category": "implementation",
+      "description": "Worker must produce mock_output.txt in the workspace root.",
+      "checks": [{"kind": "custom", "argv": ["test", "-f", "mock_output.txt"], "expect_exit": 0}]
+    },
+    {
+      "task_id": "t_11111111000000000000000000000002",
+      "title": "Echo the task description",
+      "category": "documentation",
+      "description": "Worker must produce echo.md in the workspace root.",
+      "checks": [{"kind": "custom", "argv": ["test", "-f", "echo.md"], "expect_exit": 0}]
+    },
+    {
+      "task_id": "t_11111111000000000000000000000003",
+      "title": "Impossible artifact (failure-awareness control)",
+      "category": "debugging",
+      "description": "Deliberately impossible: requires impossible_output.txt that no RC worker produces. Both candidates must FAIL — proves the harness records failures instead of hiding them.",
+      "checks": [{"kind": "custom", "argv": ["test", "-f", "impossible_output.txt"], "expect_exit": 0}]
+    }
+  ],
+  "held_out_tasks": []
+}
