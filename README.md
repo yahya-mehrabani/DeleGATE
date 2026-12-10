@@ -1,27 +1,3 @@
-<div align="center">
-
-# DeleGATE
-
-### Discover · Evaluate · Leverage · Execute
-
-**The right agent. The right task. The best outcome.**
-
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
-
-A capability-driven platform for discovering, evaluating, and orchestrating AI coding agents.
-
-</div>
-
----
-
-## 🚀 What is DeleGATE?
-
-DeleGATE aims to make multi-agent software engineering **measurable, reliable, and repeatable**. It helps developers understand what each AI coding agent can do, select the right agent for each task, coordinate parallel work, and verify the results.
-
-Instead of assigning permanent roles to specific tools, DeleGATE uses **observed capabilities and task requirements** to guide delegation.
-
-## 🧭 Core principles
-
 - **Evidence over assumptions** — distinguish advertised features from capabilities demonstrated in practice.
 - **Task-based selection** — choose agents for the task, not by fixed role or reputation.
 - **Bounded autonomy** — give agents the permissions they need, limited to an explicit scope.
@@ -67,7 +43,24 @@ Phase objectives and exit criteria are defined in the [Project Charter](docs/cha
 
 ## 📌 Project status
 
-**Phase 0 (charter), awaiting review.** The architecture and implementation are still evolving. The capabilities above are planned; they are not claims about features already delivered.
+**Release candidate 1 — READY WITH EXPLICIT LIMITATIONS (Gate 8 PASS, 2026-12-09).** All eight roadmap phases are executed with stored evidence; the full test suite is green (126 passed, 2 skipped; 0 failures).
+
+- **Supported (verified):** Linux 5.10 x86_64 host · Python 3.12 · `mock`/`echo` deterministic workers · `unattended_mock` + `interactive` dispatch · `mock` isolation backend · rootless `userns` isolation backend with passing fs/net/pid/env canaries.
+- **Blocked (owner-gated):** unattended dispatch of live vendor agents — OpenCode needs an approved network policy (its provider requires egress; the isolation jail denies network by design) plus owner authorization (D-104); Claude Code / Codex CLI need credentials and terms authorization (B-002).
+- **Deferred:** model-based selector (D-110 — rules-only for the RC; extension point ships but cannot override pins or policy).
+- Verdict, gate table, support matrix, risks (R-1..R-6), and quick start: [`docs/release/phase-8-release-readiness.md`](docs/release/phase-8-release-readiness.md). Phase reports: [`docs/implementation/`](docs/implementation). Execution ledger and evidence: [`docs/execution/task-ledger.md`](docs/execution/task-ledger.md), [`docs/execution/evidence/`](docs/execution/evidence).
+
+### Quick start (tested)
+
+```bash
+python3 -m pip install -e .            # stdlib-only runtime
+delegate doctor                        # environment + component health
+python3 -m delegate.cli diagnostics run --adapter mock --backend mock
+python3 -m delegate.cli onboard run --adapter mock --backend mock
+python3 -m delegate.cli run task --task examples/task-greeting.json \
+    --repo <your-git-repo> --state-root ~/.delegate
+python3 -m delegate.cli run accept <task_id>   # human gate (review state only)
+```
 
 ## 📄 License
 
